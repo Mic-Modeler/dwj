@@ -6,13 +6,16 @@
   <title>Christmas Date Invite 🎄❤️</title>
   <!-- Festive & Romantic Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:ital,wght@0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
     :root {
-      --xmas-red: #d62839;
-      --xmas-dark-red: #9e1928;
-      --xmas-green: #2d6a4f;
-      --xmas-gold: #e9c46a;
-      --cream-bg: #fffdf9;
+      --xmas-red: #c1121f;
+      --xmas-bright-red: #e63946;
+      --xmas-green: #1b4332;
+      --xmas-mid-green: #2d6a4f;
+      --xmas-gold: #d4a373;
+      --cream-bg: #fffdf8;
     }
 
     body {
@@ -22,7 +25,7 @@
       height: 100vh;
       margin: 0;
       font-family: 'Quicksand', sans-serif;
-      background: radial-gradient(circle at center, #ffeef0 0%, #ffd6dc 100%);
+      background: radial-gradient(circle at center, #fff0f3 0%, #ffccd5 100%);
       text-align: center;
       overflow: hidden;
       position: relative;
@@ -67,37 +70,62 @@
       100% { transform: translateX(18px) rotate(8deg); }
     }
 
-    /* Christmas Invitation Card Style */
+    /* Upgraded Holiday Invitation Card (Candy-Cane Frame + Cream Paper Texture) */
     .container {
       position: relative;
       z-index: 10;
-      background: var(--cream-bg);
+      background: 
+        linear-gradient(var(--cream-bg), var(--cream-bg)) padding-box,
+        repeating-linear-gradient(
+          45deg,
+          #c1121f,
+          #c1121f 14px,
+          #ffffff 14px,
+          #ffffff 28px,
+          #2d6a4f 28px,
+          #2d6a4f 42px,
+          #ffffff 42px,
+          #ffffff 56px
+        ) border-box;
+      border: 8px solid transparent;
       padding: 32px 28px 28px;
-      border-radius: 28px;
-      border: 3px solid var(--xmas-red);
+      border-radius: 30px;
       box-shadow: 
-        0 0 0 6px rgba(255, 255, 255, 0.85),
-        0 18px 40px rgba(158, 25, 40, 0.25);
-      max-width: 500px;
+        0 20px 45px rgba(130, 18, 28, 0.25),
+        inset 0 0 25px rgba(255, 228, 232, 0.6);
+      max-width: 510px;
       width: 86%;
       animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    /* Subtle festive corner ribbons/icons */
+    /* Festive Corner Ornaments */
+    .corner-decor {
+      position: absolute;
+      font-size: 1.45rem;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    }
+    .top-left { top: 10px; left: 14px; }
+    .top-right { top: 10px; right: 14px; }
+    .bottom-left { bottom: 10px; left: 14px; }
+    .bottom-right { bottom: 10px; right: 14px; }
+
+    /* Ribbon Pill Header */
     .card-header-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(135deg, var(--xmas-red), var(--xmas-dark-red));
+      background: linear-gradient(135deg, var(--xmas-red), #800f2f);
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      padding: 5px 14px;
+      padding: 6px 16px;
       border-radius: 50px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 10px rgba(214, 40, 57, 0.25);
+      border: 1.5px solid #ffd166;
+      box-shadow: 0 4px 12px rgba(193, 18, 31, 0.25);
     }
 
     @keyframes popIn {
@@ -105,15 +133,15 @@
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
 
-    /* Chat / Love Note Message Bubble Style */
+    /* Love Note / Message Bubble Style */
     .message-bubble {
       position: relative;
-      background: #fff5f6;
-      border: 1.5px solid #ffc2cb;
-      border-radius: 20px;
+      background: linear-gradient(180deg, #fff8f9 0%, #ffeff2 100%);
+      border: 1.5px solid #ffb3c1;
+      border-radius: 22px;
       padding: 20px 22px;
       margin-bottom: 18px;
-      box-shadow: inset 0 2px 6px rgba(214, 40, 57, 0.05);
+      box-shadow: 0 4px 12px rgba(214, 40, 57, 0.06);
     }
 
     .message-bubble::after {
@@ -124,12 +152,12 @@
       transform: translateX(-50%);
       border-width: 10px 10px 0;
       border-style: solid;
-      border-color: #ffc2cb transparent transparent transparent;
+      border-color: #ffb3c1 transparent transparent transparent;
     }
 
     .story-text {
       color: #3a2e32;
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       line-height: 1.6;
       font-weight: 600;
       margin: 0;
@@ -138,13 +166,13 @@
     .highlight-title {
       font-family: 'Playfair Display', serif;
       color: var(--xmas-red);
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 700;
       margin: 0 0 8px 0;
     }
 
     .highlight-green {
-      color: var(--xmas-green);
+      color: var(--xmas-mid-green);
       font-weight: 700;
     }
 
@@ -154,8 +182,8 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding-top: 14px;
-      margin-top: 6px;
+      padding-top: 12px;
+      margin-top: 4px;
       cursor: pointer;
       user-select: none;
     }
@@ -179,7 +207,7 @@
       background: #fff;
       padding: 2px 12px;
       border-radius: 14px;
-      border: 2px dashed var(--xmas-green);
+      border: 2px dashed var(--xmas-mid-green);
       box-shadow: 0 4px 10px rgba(0,0,0,0.08);
       transform: rotate(-8deg);
       white-space: nowrap;
@@ -210,7 +238,7 @@
 
     .sticker-action-area:hover .couple-sticker-trigger {
       transform: scale(1.09) rotate(2deg);
-      filter: drop-shadow(0 10px 18px rgba(214, 40, 57, 0.3));
+      filter: drop-shadow(0 10px 18px rgba(193, 18, 31, 0.3));
     }
 
     .sticker-action-area:active .couple-sticker-trigger {
@@ -222,8 +250,8 @@
       font-family: 'Playfair Display', serif;
       color: var(--xmas-red);
       font-size: 2.15rem;
-      line-height: 1.3;
-      margin: 8px 0 24px 0;
+      line-height: 1.25;
+      margin: 6px 0 20px 0;
     }
 
     .buttons {
@@ -245,7 +273,7 @@
     }
 
     #yesBtn {
-      background: linear-gradient(135deg, #2d6a4f, #40916c);
+      background: linear-gradient(135deg, #1b4332, #40916c);
       color: white;
       font-weight: 700;
       box-shadow: 0 6px 15px rgba(45, 106, 79, 0.3);
@@ -257,17 +285,58 @@
     }
 
     #noBtn {
-      background: linear-gradient(135deg, #d62839, #e63946);
+      background: linear-gradient(135deg, #c1121f, #e63946);
       color: white;
       font-weight: 700;
-      box-shadow: 0 6px 15px rgba(214, 40, 57, 0.25);
+      box-shadow: 0 6px 15px rgba(193, 18, 31, 0.25);
+    }
+
+    /* Special Dessert Ticket Box sa Final Slide */
+    .date-details-pill {
+      font-size: 1.18rem;
+      color: var(--xmas-green);
+      font-weight: 700;
+      margin: 0 0 16px 0;
+    }
+
+    .special-dessert-box {
+      background: linear-gradient(135deg, #fff8e7 0%, #ffe8d6 100%);
+      border: 2px dashed #d4a373;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-top: 8px;
+      box-shadow: 0 6px 15px rgba(212, 163, 115, 0.2);
+      animation: gentlePulse 2.2s infinite ease-in-out;
+    }
+
+    .special-dessert-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--xmas-red);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .special-dessert-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #5c3d2e;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
     }
 
     .hidden {
       display: none;
     }
 
-    /* Mobile adjustment para sa arrow position */
+    /* Mobile adjustment */
     @media (max-width: 480px) {
       .click-pointer-group {
         left: 4%;
@@ -286,6 +355,11 @@
 
   <!-- SLIDE 1 -->
   <div class="container" id="slide1">
+    <span class="corner-decor top-left">🎄</span>
+    <span class="corner-decor top-right">✨</span>
+    <span class="corner-decor bottom-left">❄️</span>
+    <span class="corner-decor bottom-right">🎁</span>
+
     <div class="card-header-badge">💌 Special Message • 1/6</div>
     <div class="message-bubble">
       <p class="story-text">
@@ -306,6 +380,11 @@
 
   <!-- SLIDE 2 -->
   <div class="container hidden" id="slide2">
+    <span class="corner-decor top-left">✨</span>
+    <span class="corner-decor top-right">🎄</span>
+    <span class="corner-decor bottom-left">❤️</span>
+    <span class="corner-decor bottom-right">❄️</span>
+
     <div class="card-header-badge">✨ Our 2026 Recap • 2/6</div>
     <div class="message-bubble">
       <p class="story-text">
@@ -326,6 +405,11 @@
 
   <!-- SLIDE 3 -->
   <div class="container hidden" id="slide3">
+    <span class="corner-decor top-left">🎅</span>
+    <span class="corner-decor top-right">🎁</span>
+    <span class="corner-decor bottom-left">🎄</span>
+    <span class="corner-decor bottom-right">✨</span>
+
     <div class="card-header-badge">🎄 Year-End Plan • 3/6</div>
     <div class="message-bubble">
       <p class="story-text">
@@ -344,8 +428,13 @@
     </div>
   </div>
 
-  <!-- SLIDE 4: Updated Mini Christmas Party + Bridgetowne Picnic -->
+  <!-- SLIDE 4 -->
   <div class="container hidden" id="slide4">
+    <span class="corner-decor top-left">🧺</span>
+    <span class="corner-decor top-right">☕</span>
+    <span class="corner-decor bottom-left">🎄</span>
+    <span class="corner-decor bottom-right">🍱</span>
+
     <div class="card-header-badge">🧺 Picnic Date Invite • 4/6</div>
     <div class="message-bubble">
       <p class="story-text">
@@ -367,6 +456,11 @@
 
   <!-- SLIDE 5: WHAT TO BRING? -->
   <div class="container hidden" id="slide5">
+    <span class="corner-decor top-left">🎒</span>
+    <span class="corner-decor top-right">❄️</span>
+    <span class="corner-decor bottom-left">✨</span>
+    <span class="corner-decor bottom-right">🎄</span>
+
     <div class="card-header-badge">🎒 Date Checklist • 5/6</div>
     <div class="message-bubble">
       <h2 class="highlight-title">WHAT TO BRING? 🤔🎄</h2>
@@ -386,10 +480,15 @@
 
   <!-- SLIDE 6: NOTHING! YOUR PRESENCE IS A PRESENT! -->
   <div class="container hidden" id="slide6">
+    <span class="corner-decor top-left">🎁</span>
+    <span class="corner-decor top-right">❤️</span>
+    <span class="corner-decor bottom-left">✨</span>
+    <span class="corner-decor bottom-right">🎄</span>
+
     <div class="card-header-badge">🎁 Reminder • 6/6</div>
     <div class="message-bubble">
       <h2 class="highlight-title">NOTHING! ✨</h2>
-      <p class="story-text" style="color: var(--xmas-green); font-size: 1.35rem;">
+      <p class="story-text" style="color: var(--xmas-mid-green); font-size: 1.35rem;">
         YOUR PRESENCE IS A PRESENT! 🎁❤️
       </p>
     </div>
@@ -407,21 +506,37 @@
 
   <!-- SLIDE 7: Official Date Question -->
   <div class="container hidden" id="mainPage">
+    <span class="corner-decor top-left">🌹</span>
+    <span class="corner-decor top-right">🎄</span>
+    <span class="corner-decor bottom-left">✨</span>
+    <span class="corner-decor bottom-right">❤️</span>
+
     <div class="card-header-badge">🎄 Official Date Invitation 🎄</div>
     <h1>Are you free on December 23, 2026? 🌹</h1>
     <div class="buttons">
-      <button id="yesBtn" onclick="showSlide('mainPage', 'nextPage')">YES! 🎄❤️</button>
+      <button id="yesBtn" onclick="confirmDate()">YES! 🎄❤️</button>
       <button id="noBtn" onclick="growYes()">NO</button>
     </div>
   </div>
 
   <!-- FINAL SLIDE: Kapag na-click ang YES -->
   <div class="container hidden" id="nextPage">
+    <span class="corner-decor top-left">🎉</span>
+    <span class="corner-decor top-right">🎄</span>
+    <span class="corner-decor bottom-left">🍮</span>
+    <span class="corner-decor bottom-right">❤️</span>
+
     <div class="card-header-badge">🎅 Confirmed Date! 🎅</div>
     <h1>Yaaay! See you on December 23, 2026! 🎉✨</h1>
-    <p style="font-size: 1.25rem; color: #2d6a4f; font-weight: 700;">
-      Bridgetown Picnic + Lutong Bahay + Starbucks! It's a date! ❤️🎄
+    <p class="date-details-pill">
+      Bridgetown Picnic + (Secret Dish) + Starbucks! It's a date! ❤️🎄
     </p>
+    <div class="special-dessert-box">
+      <span class="special-dessert-label">✨ Holiday Dessert Lineup ✨</span>
+      <p class="special-dessert-text">
+        WITH SPECIAL PARTICIPATION OF LECHE FLAN AND GRAHAMS! 🍮🍰
+      </p>
+    </div>
   </div>
 
   <script>
@@ -478,6 +593,44 @@
     function showSlide(currentId, nextId) {
       document.getElementById(currentId).classList.add("hidden");
       document.getElementById(nextId).classList.remove("hidden");
+    }
+
+    // Confetti Celebration pag-click ng YES
+    function confirmDate() {
+      showSlide('mainPage', 'nextPage');
+
+      const colors = ['#c1121f', '#2d6a4f', '#ffd166', '#ff758f'];
+      
+      // Initial big burst
+      confetti({
+        particleCount: 110,
+        spread: 85,
+        origin: { y: 0.6 },
+        colors: colors
+      });
+
+      // Side cannons celebration (2.5 seconds)
+      const end = Date.now() + 2500;
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0, y: 0.65 },
+          colors: colors
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1, y: 0.65 },
+          colors: colors
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
     }
 
     let yesPaddingVertical = 13;
