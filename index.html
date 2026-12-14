@@ -36,40 +36,40 @@
       animation: floatUp linear infinite;
     }
 
-    /* Mas pinaliit na size (75px) at mas mabilis na indayog */
+    /* Mas maliit na size (68px) para magkasya nang marami at puno ang screen */
     .float-img {
-      width: 75px;
+      width: 68px;
       height: auto;
       border-radius: 12px;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
       animation: sway ease-in-out infinite alternate;
     }
 
-    /* Animation: Umaandar mula ibaba hanggang lagpas sa taas */
+    /* Animation: Umaandar mula pinakailalim hanggang lagpas sa pinakataas */
     @keyframes floatUp {
       0% {
-        transform: translateY(0);
+        transform: translateY(15vh);
         opacity: 0;
       }
-      10% {
+      8% {
         opacity: 0.92;
       }
-      90% {
+      92% {
         opacity: 0.92;
       }
       100% {
-        transform: translateY(-125vh);
+        transform: translateY(-120vh);
         opacity: 0;
       }
     }
 
-    /* Animation: Mas mabilis na indayog pakaliwa at pakanan */
+    /* Animation: Mabilis na indayog pakaliwa at pakanan */
     @keyframes sway {
       0% {
-        transform: translateX(-22px) rotate(-8deg);
+        transform: translateX(-20px) rotate(-8deg);
       }
       100% {
-        transform: translateX(22px) rotate(8deg);
+        transform: translateX(20px) rotate(8deg);
       }
     }
 
@@ -80,7 +80,7 @@
       background: rgba(255, 255, 255, 0.95);
       padding: 40px;
       border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
       max-width: 90%;
     }
 
@@ -164,35 +164,42 @@
     ];
 
     const bgContainer = document.getElementById("floating-bg");
-    const totalItems = 30; // Dinamihan: 30 lumulutang na pictures sa buong screen
+    const rows = 7; // 7 hilera mula itaas hanggang ibaba
+    const cols = 10; // 10 pictures bawat hilera = 70 pictures total!
 
-    for (let i = 0; i < totalItems; i++) {
-      const src = imageList[i % imageList.length];
-      
-      const wrapper = document.createElement("div");
-      wrapper.className = "float-wrapper";
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const index = (r * cols + c) % imageList.length;
+        const src = imageList[index];
 
-      const img = document.createElement("img");
-      img.src = encodeURI(src);
-      img.className = "float-img";
+        const wrapper = document.createElement("div");
+        wrapper.className = "float-wrapper";
 
-      // Random na pwesto pakaliwa/pakanan (2% hanggang 94%)
-      const leftPos = Math.random() * 92 + 2; 
-      wrapper.style.left = `${leftPos}%`;
+        const img = document.createElement("img");
+        img.src = encodeURI(src);
+        img.className = "float-img";
 
-      // Bilis ng pag-angat (11s hanggang 18s) at kalat-kalat na start position sa screen
-      const upDuration = 11 + Math.random() * 7;
-      const delay = -(Math.random() * upDuration); 
-      wrapper.style.animationDuration = `${upDuration}s`;
-      wrapper.style.animationDelay = `${delay}s`;
+        // Pantay na pagkakakalat pakaliwa-pakanan (may konting random offset para natural)
+        const baseLeft = (c * (96 / cols)) + 1;
+        const randomOffset = (Math.random() * 4) - 2;
+        wrapper.style.left = `${Math.max(0, Math.min(94, baseLeft + randomOffset))}%`;
 
-      // Mas mabilis na indayog (1.2s hanggang 2.2s)
-      const swayDuration = 1.2 + Math.random() * 1.0;
-      img.style.animationDuration = `${swayDuration}s`;
-      img.style.animationDelay = `-${Math.random() * 2}s`;
+        // Bilis ng pag-angat (12s hanggang 16s) at pantay na vertical spacing para puno ang buong screen
+        const upDuration = 13 + (Math.random() * 3);
+        const startProgress = (r / rows) + (Math.random() * 0.08);
+        const delay = -(startProgress * upDuration);
 
-      wrapper.appendChild(img);
-      bgContainer.appendChild(wrapper);
+        wrapper.style.animationDuration = `${upDuration}s`;
+        wrapper.style.animationDelay = `${delay}s`;
+
+        // Mabilis na indayog (1.1s hanggang 1.9s)
+        const swayDuration = 1.1 + (Math.random() * 0.8);
+        img.style.animationDuration = `${swayDuration}s`;
+        img.style.animationDelay = `-${Math.random() * 2}s`;
+
+        wrapper.appendChild(img);
+        bgContainer.appendChild(wrapper);
+      }
     }
 
     let yesPaddingVertical = 12;
