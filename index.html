@@ -32,16 +32,16 @@
     /* Wrapper para sa pag-angat (pataas) */
     .float-wrapper {
       position: absolute;
-      bottom: -160px;
+      bottom: -120px;
       animation: floatUp linear infinite;
     }
 
-    /* Mismong image para sa pag-indayog (left and right) */
+    /* Mas pinaliit na size (75px) at mas mabilis na indayog */
     .float-img {
-      width: 115px;
+      width: 75px;
       height: auto;
-      border-radius: 15px;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+      border-radius: 12px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
       animation: sway ease-in-out infinite alternate;
     }
 
@@ -52,10 +52,10 @@
         opacity: 0;
       }
       10% {
-        opacity: 0.9;
+        opacity: 0.92;
       }
       90% {
-        opacity: 0.9;
+        opacity: 0.92;
       }
       100% {
         transform: translateY(-125vh);
@@ -63,13 +63,13 @@
       }
     }
 
-    /* Animation: Gumagalaw nang pakaliwa at pakanan */
+    /* Animation: Mas mabilis na indayog pakaliwa at pakanan */
     @keyframes sway {
       0% {
-        transform: translateX(-25px) rotate(-6deg);
+        transform: translateX(-22px) rotate(-8deg);
       }
       100% {
-        transform: translateX(25px) rotate(6deg);
+        transform: translateX(22px) rotate(8deg);
       }
     }
 
@@ -150,7 +150,6 @@
   </div>
 
   <script>
-    // Eksaktong 10 files na in-upload mo sa GitHub
     const imageList = [
       "Gemini_Generated_Image_cfm91ocfm91ocfm9 (1).png",
       "Gemini_Generated_Image_cfm91ocfm91ocfm9 (2).png",
@@ -165,32 +164,36 @@
     ];
 
     const bgContainer = document.getElementById("floating-bg");
+    const totalItems = 30; // Dinamihan: 30 lumulutang na pictures sa buong screen
 
-    imageList.forEach((src, index) => {
+    for (let i = 0; i < totalItems; i++) {
+      const src = imageList[i % imageList.length];
+      
       const wrapper = document.createElement("div");
       wrapper.className = "float-wrapper";
 
       const img = document.createElement("img");
-      img.src = encodeURI(src); // Para sigurado na gagana kahit may spaces at parentheses sa filename
+      img.src = encodeURI(src);
       img.className = "float-img";
 
-      // Ikalat nang pantay sa buong lapad ng screen
-      const leftPos = (index * 9.5) + 2; 
+      // Random na pwesto pakaliwa/pakanan (2% hanggang 94%)
+      const leftPos = Math.random() * 92 + 2; 
       wrapper.style.left = `${leftPos}%`;
 
-      // Bilis ng pag-angat (12s hanggang 18s) at delay para hindi sabay-sabay
-      const upDuration = 12 + (index % 7);
-      const delay = -(index * 1.5);
+      // Bilis ng pag-angat (11s hanggang 18s) at kalat-kalat na start position sa screen
+      const upDuration = 11 + Math.random() * 7;
+      const delay = -(Math.random() * upDuration); 
       wrapper.style.animationDuration = `${upDuration}s`;
       wrapper.style.animationDelay = `${delay}s`;
 
-      // Bilis ng pag-sway (left and right)
-      const swayDuration = 2.5 + (index % 3);
+      // Mas mabilis na indayog (1.2s hanggang 2.2s)
+      const swayDuration = 1.2 + Math.random() * 1.0;
       img.style.animationDuration = `${swayDuration}s`;
+      img.style.animationDelay = `-${Math.random() * 2}s`;
 
       wrapper.appendChild(img);
       bgContainer.appendChild(wrapper);
-    });
+    }
 
     let yesPaddingVertical = 12;
     let yesPaddingHorizontal = 25;
