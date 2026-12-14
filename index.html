@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Are you free?</title>
+  <title>For You ❤️</title>
   <style>
     body {
       display: flex;
@@ -36,11 +36,11 @@
       animation: floatUp linear infinite;
     }
 
-    /* Mas maliit na size (68px) para magkasya nang marami at puno ang screen */
+    /* Pinaliit nang bahagya (58px) para malinis tingnan ang 140 floating stickers */
     .float-img {
-      width: 68px;
+      width: 58px;
       height: auto;
-      border-radius: 12px;
+      border-radius: 10px;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
       animation: sway ease-in-out infinite alternate;
     }
@@ -66,10 +66,10 @@
     /* Animation: Mabilis na indayog pakaliwa at pakanan */
     @keyframes sway {
       0% {
-        transform: translateX(-20px) rotate(-8deg);
+        transform: translateX(-18px) rotate(-8deg);
       }
       100% {
-        transform: translateX(20px) rotate(8deg);
+        transform: translateX(18px) rotate(8deg);
       }
     }
 
@@ -78,16 +78,79 @@
       position: relative;
       z-index: 10;
       background: rgba(255, 255, 255, 0.95);
-      padding: 40px;
+      padding: 35px 30px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(255, 75, 110, 0.2);
+      max-width: 520px;
+      width: 85%;
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .story-text {
+      color: #444;
+      font-size: 1.35rem;
+      line-height: 1.6;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    /* Custom Sticker Button Design gamit ang photo #4 */
+    .next-sticker-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      background: #fff0f3;
+      border: 2px dashed #ff4b6e;
+      border-radius: 18px;
+      padding: 12px 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    .next-sticker-btn:hover {
+      transform: scale(1.06) rotate(-1deg);
+      background: #ffe0e6;
+      box-shadow: 0 8px 20px rgba(255, 75, 110, 0.25);
+    }
+
+    .next-sticker-btn:active {
+      transform: scale(0.96);
+    }
+
+    .next-sticker-btn img {
+      width: 115px;
+      height: auto;
+      border-radius: 12px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+      margin-bottom: 8px;
+      animation: bounceSticker 1.8s infinite ease-in-out;
+    }
+
+    @keyframes bounceSticker {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .next-sticker-label {
+      background: #ff4b6e;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: bold;
+      padding: 6px 16px;
       border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-      max-width: 90%;
+      letter-spacing: 0.3px;
     }
 
     h1 {
       color: #ff4b6e;
-      font-size: 2.5rem;
-      margin-bottom: 30px;
+      font-size: 2.2rem;
+      margin-bottom: 28px;
     }
 
     .buttons {
@@ -102,7 +165,7 @@
       padding: 12px 25px;
       font-size: 1.2rem;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
       transition: transform 0.2s ease, font-size 0.2s ease;
     }
@@ -119,34 +182,74 @@
       font-weight: bold;
     }
 
-    /* Message Page (Nakatago sa simula) */
-    #nextPage {
+    /* Nakatago ang ibang slides sa simula */
+    .hidden {
       display: none;
-    }
-
-    #nextPage h1 {
-      color: #ff4b6e;
     }
   </style>
 </head>
 <body>
 
-  <!-- Background kung saan lalabas ang mga pictures -->
+  <!-- Background kung saan lalabas ang 140 floating pictures -->
   <div id="floating-bg"></div>
 
-  <!-- First Page -->
-  <div class="container" id="mainPage">
-    <h1>Are you free on Dec 23, 2026? 🌹</h1>
+  <!-- SLIDE 1 -->
+  <div class="container" id="slide1">
+    <p class="story-text">
+      Hello Biii! Whahaha alam ko matatawa ka rito with matching rolled eyes? hahahaha. Kabisado ko na yang expressions mo! 🙄😂
+    </p>
+    <div class="next-sticker-btn" onclick="showSlide('slide1', 'slide2')">
+      <img src="Gemini_Generated_Image_cfm91ocfm91ocfm9%20(4).png" alt="Click here">
+      <span class="next-sticker-label">click here, for next page 👉</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="container hidden" id="slide2">
+    <p class="story-text">
+      What a year very random ganaps natin, dates! (wow! parang ngayon ko lang natawag ito na date, pero yan talaga lagi tumatakbo sa utak ko) ✨💭
+    </p>
+    <div class="next-sticker-btn" onclick="showSlide('slide2', 'slide3')">
+      <img src="Gemini_Generated_Image_cfm91ocfm91ocfm9%20(4).png" alt="Click here">
+      <span class="next-sticker-label">click here, for next page 👉</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="container hidden" id="slide3">
+    <p class="story-text">
+      Naisip ko lang what if, for our Year End and Merry Christmas Date! 🎄🎁
+    </p>
+    <div class="next-sticker-btn" onclick="showSlide('slide3', 'slide4')">
+      <img src="Gemini_Generated_Image_cfm91ocfm91ocfm9%20(4).png" alt="Click here">
+      <span class="next-sticker-label">click here, for next page 👉</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="container hidden" id="slide4">
+    <p class="story-text">
+      Are u up for a mini christmas party? HAHAHAHAHA 🎅🎉
+    </p>
+    <div class="next-sticker-btn" onclick="showSlide('slide4', 'mainPage')">
+      <img src="Gemini_Generated_Image_cfm91ocfm91ocfm9%20(4).png" alt="Click here">
+      <span class="next-sticker-label">click here, for next page 👉</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Are you free page -->
+  <div class="container hidden" id="mainPage">
+    <h1>Are you free on December 23, 2026? 🌹</h1>
     <div class="buttons">
-      <button id="yesBtn" onclick="goToNextPage()">YES</button>
+      <button id="yesBtn" onclick="showSlide('mainPage', 'nextPage')">YES</button>
       <button id="noBtn" onclick="growYes()">NO</button>
     </div>
   </div>
 
-  <!-- Next Page (lalabas kapag na-click ang YES) -->
-  <div class="container" id="nextPage">
-    <h1>Yaaay! See you on Dec 23, 2026! 🎉✨</h1>
-    <p style="font-size: 1.3rem; color: #555;">It's a date! ❤️</p>
+  <!-- FINAL SLIDE: Kapag na-click ang YES -->
+  <div class="container hidden" id="nextPage">
+    <h1>Yaaay! See you on December 23, 2026! 🎉✨</h1>
+    <p style="font-size: 1.3rem; color: #555; font-weight: bold;">It's a date! ❤️🎄</p>
   </div>
 
   <script>
@@ -163,9 +266,10 @@
       "Gemini_Generated_Image_cfm91ocfm91ocfm9.png"
     ];
 
+    // 14 rows x 10 columns = 140 floating pictures (times 2 na dami!)
     const bgContainer = document.getElementById("floating-bg");
-    const rows = 7; // 7 hilera mula itaas hanggang ibaba
-    const cols = 10; // 10 pictures bawat hilera = 70 pictures total!
+    const rows = 14; 
+    const cols = 10; 
 
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
@@ -179,20 +283,17 @@
         img.src = encodeURI(src);
         img.className = "float-img";
 
-        // Pantay na pagkakakalat pakaliwa-pakanan (may konting random offset para natural)
         const baseLeft = (c * (96 / cols)) + 1;
-        const randomOffset = (Math.random() * 4) - 2;
-        wrapper.style.left = `${Math.max(0, Math.min(94, baseLeft + randomOffset))}%`;
+        const randomOffset = (Math.random() * 5) - 2.5;
+        wrapper.style.left = `${Math.max(0, Math.min(95, baseLeft + randomOffset))}%`;
 
-        // Bilis ng pag-angat (12s hanggang 16s) at pantay na vertical spacing para puno ang buong screen
-        const upDuration = 13 + (Math.random() * 3);
-        const startProgress = (r / rows) + (Math.random() * 0.08);
+        const upDuration = 12 + (Math.random() * 4);
+        const startProgress = (r / rows) + (Math.random() * 0.06);
         const delay = -(startProgress * upDuration);
 
         wrapper.style.animationDuration = `${upDuration}s`;
         wrapper.style.animationDelay = `${delay}s`;
 
-        // Mabilis na indayog (1.1s hanggang 1.9s)
         const swayDuration = 1.1 + (Math.random() * 0.8);
         img.style.animationDuration = `${swayDuration}s`;
         img.style.animationDelay = `-${Math.random() * 2}s`;
@@ -202,6 +303,13 @@
       }
     }
 
+    // Function para lumipat ng slide
+    function showSlide(currentId, nextId) {
+      document.getElementById(currentId).classList.add("hidden");
+      document.getElementById(nextId).classList.remove("hidden");
+    }
+
+    // YES button grow effect
     let yesPaddingVertical = 12;
     let yesPaddingHorizontal = 25;
     let yesFontSize = 1.2;
@@ -214,11 +322,6 @@
       const yesBtn = document.getElementById("yesBtn");
       yesBtn.style.padding = `${yesPaddingVertical}px ${yesPaddingHorizontal}px`;
       yesBtn.style.fontSize = `${yesFontSize}rem`;
-    }
-
-    function goToNextPage() {
-      document.getElementById("mainPage").style.display = "none";
-      document.getElementById("nextPage").style.display = "block";
     }
   </script>
 
