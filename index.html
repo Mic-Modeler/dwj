@@ -14,13 +14,73 @@
       font-family: 'Arial', sans-serif;
       background-color: #ffe6e8;
       text-align: center;
+      overflow: hidden;
+      position: relative;
     }
 
+    /* Container ng lahat ng lumulutang na pictures sa background */
+    #floating-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Wrapper para sa pag-angat (pataas) */
+    .float-wrapper {
+      position: absolute;
+      bottom: -160px;
+      animation: floatUp linear infinite;
+    }
+
+    /* Mismong image para sa pag-indayog (left and right) */
+    .float-img {
+      width: 115px;
+      height: auto;
+      border-radius: 15px;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+      animation: sway ease-in-out infinite alternate;
+    }
+
+    /* Animation: Umaandar mula ibaba hanggang lagpas sa taas */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      90% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-125vh);
+        opacity: 0;
+      }
+    }
+
+    /* Animation: Gumagalaw nang pakaliwa at pakanan */
+    @keyframes sway {
+      0% {
+        transform: translateX(-25px) rotate(-6deg);
+      }
+      100% {
+        transform: translateX(25px) rotate(6deg);
+      }
+    }
+
+    /* Main Card Box (Nasa ibabaw ng pictures) */
     .container {
-      background: white;
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
       padding: 40px;
       border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
       max-width: 90%;
     }
 
@@ -71,9 +131,12 @@
 </head>
 <body>
 
+  <!-- Background kung saan lalabas ang mga pictures -->
+  <div id="floating-bg"></div>
+
   <!-- First Page -->
   <div class="container" id="mainPage">
-    <h1>Are you free on Oct 21? 🌹</h1>
+    <h1>Are you free on Dec 23, 2026? 🌹</h1>
     <div class="buttons">
       <button id="yesBtn" onclick="goToNextPage()">YES</button>
       <button id="noBtn" onclick="growYes()">NO</button>
@@ -82,17 +145,58 @@
 
   <!-- Next Page (lalabas kapag na-click ang YES) -->
   <div class="container" id="nextPage">
-    <h1>Yaaay! See you on Oct 21! 🎉✨</h1>
+    <h1>Yaaay! See you on Dec 23, 2026! 🎉✨</h1>
     <p style="font-size: 1.3rem; color: #555;">It's a date! ❤️</p>
   </div>
 
   <script>
+    // Eksaktong 10 files na in-upload mo sa GitHub
+    const imageList = [
+      "Gemini_Generated_Image_cfm91ocfm91ocfm9 (1).png",
+      "Gemini_Generated_Image_cfm91ocfm91ocfm9 (2).png",
+      "Gemini_Generated_Image_cfm91ocfm91ocfm9 (3).png",
+      "Gemini_Generated_Image_cfm91ocfm91ocfm9 (4).png",
+      "Gemini_Generated_Image_cfm91ocfm91ocfm9 (5).png",
+      "Gemini_Generated_Image_cfm91ocfm91ocfm9 (6).png",
+      "Gemini_Generated_Image_cfm91ocfm91ocfm9 (7).png",
+      "Gemini_Generated_Image_cfm91ocfm91ocfm9 (8).png",
+      "Gemini_Generated_Image_cfm91ocfm91ocfm9 (9).png",
+      "Gemini_Generated_Image_cfm91ocfm91ocfm9.png"
+    ];
+
+    const bgContainer = document.getElementById("floating-bg");
+
+    imageList.forEach((src, index) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "float-wrapper";
+
+      const img = document.createElement("img");
+      img.src = encodeURI(src); // Para sigurado na gagana kahit may spaces at parentheses sa filename
+      img.className = "float-img";
+
+      // Ikalat nang pantay sa buong lapad ng screen
+      const leftPos = (index * 9.5) + 2; 
+      wrapper.style.left = `${leftPos}%`;
+
+      // Bilis ng pag-angat (12s hanggang 18s) at delay para hindi sabay-sabay
+      const upDuration = 12 + (index % 7);
+      const delay = -(index * 1.5);
+      wrapper.style.animationDuration = `${upDuration}s`;
+      wrapper.style.animationDelay = `${delay}s`;
+
+      // Bilis ng pag-sway (left and right)
+      const swayDuration = 2.5 + (index % 3);
+      img.style.animationDuration = `${swayDuration}s`;
+
+      wrapper.appendChild(img);
+      bgContainer.appendChild(wrapper);
+    });
+
     let yesPaddingVertical = 12;
     let yesPaddingHorizontal = 25;
     let yesFontSize = 1.2;
 
     function growYes() {
-      // Pinapalaki ang YES button sa bawat click ng NO
       yesPaddingVertical += 10;
       yesPaddingHorizontal += 20;
       yesFontSize += 0.4;
@@ -103,7 +207,6 @@
     }
 
     function goToNextPage() {
-      // Itatago ang unang page at ipapakita ang next page
       document.getElementById("mainPage").style.display = "none";
       document.getElementById("nextPage").style.display = "block";
     }
